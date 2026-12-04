@@ -340,7 +340,10 @@
     "timeout": 600000
   },
   "阴间之门5": {
-    "expected": "阴界之门|集体任务",
+    "expected": [
+      "阴界之门",
+      "集体任务"
+    ],
     "next": [
       "阴间之门25",
       "阴间之门8",
@@ -357,11 +360,12 @@
       1028,
       527
     ],
-    "timeout": 5000
+    "timeout": 20000
   },
   "阴间之门7": {
     "action": "Click",
     "expected": "阴界之门",
+    "post_delay": 3000,
     "recognition": "OCR",
     "roi": [
       106,
