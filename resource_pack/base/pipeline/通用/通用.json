@@ -73,11 +73,15 @@
     "出战队伍预设-识别出战队伍": {
         "action": "Click",
         "expected": "默认队伍",
-        "next": ["[JumpBack]出战队伍预设-识别出战队伍-装备御魂-模板匹配", "[JumpBack]出战队伍预设-识别出战队伍-装备御魂-特征匹配", "[JumpBack]通用-识别装备御魂按钮", "出战队伍预设-识别出战队伍-确保没有确定", "[JumpBack]出战队伍预设-识别出战队伍-点击确定"],
+        "next": ["[JumpBack]通用-识别装备御魂按钮", "[JumpBack]出战队伍预设-识别出战队伍-点击确定", "[JumpBack]出战队伍预设-识别出战队伍-多点几次", "出战队伍预设-识别出战队伍-确保没有确定"],
         "post_delay": 1000,
         "recognition": "OCR",
         "roi": [590, 140, 560, 400],
         "roi_offset": [130, 0, -280, 0]
+    },
+    "出战队伍预设-识别出战队伍-多点几次": {
+        "max_hit": 4,
+        "recognition": "DirectHit"
     },
     "出战队伍预设-识别出战队伍-点击出战": {
         "action": "Click",
@@ -114,28 +118,6 @@
         "recognition": "OCR",
         "roi": [404, 354, 476, 149],
         "timeout": 2000
-    },
-    "出战队伍预设-识别出战队伍-装备御魂-模板匹配": {
-        "action": "Click",
-        "enabled": false,
-        "max_hit": 2,
-        "post_delay": 2000,
-        "recognition": "TemplateMatch",
-        "roi": "出战队伍预设-识别出战队伍",
-        "roi_offset": [177, -12, 216, 24],
-        "template": ["通用/出战队伍预设-识别出战队伍-装备御魂_1.png"],
-        "timeout": 5000
-    },
-    "出战队伍预设-识别出战队伍-装备御魂-特征匹配": {
-        "action": "Click",
-        "enabled": false,
-        "max_hit": 2,
-        "post_delay": 2000,
-        "recognition": "FeatureMatch",
-        "roi": "出战队伍预设-识别出战队伍",
-        "roi_offset": [177, -12, 216, 24],
-        "template": ["通用/出战队伍预设-识别出战队伍-装备御魂_1.png"],
-        "timeout": 5000
     },
     "出战队伍预设-队伍错误": {
         "focus": {
@@ -359,8 +341,8 @@
         "max_hit": 2,
         "model": "special-icon-v1.0.2.onnx",
         "recognition": "NeuralNetworkDetect",
-        "roi": [774, 150, 168, 30],
-        "roi_offset": [-24, -12, 298, 37]
+        "roi": "出战队伍预设-识别出战队伍",
+        "roi_offset": [-52, -16, 442, 34]
     },
     "通用-误触了左边聊天框": {
         "action": "Click",
