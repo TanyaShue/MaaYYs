@@ -1,0 +1,223 @@
+{
+    "活动爬塔-命局无归": {
+        "expected": "罪狱试炼",
+        "next": ["爬塔-命局无归-活动票花光", "爬塔-命局无归-体力票花光", "爬塔-命局无归-识别挑战次数是否达标", "[JumpBack]活动爬塔-命局无归-锁定阵容", "[JumpBack]活动爬塔-命局无归-识别挑战"],
+        "recognition": "OCR",
+        "roi": [136, 9, 158, 67],
+        "timeout": 200000
+    },
+    "活动爬塔-命局无归-872160": {
+        "action": "Click",
+        "recognition": "TemplateMatch",
+        "roi": [1004, 130, 209, 157]
+    },
+    "活动爬塔-命局无归-仅第一次直接进活动总览": {
+        "max_hit": 1,
+        "next": ["导航-活动总览"],
+        "recognition": "DirectHit"
+    },
+    "活动爬塔-命局无归-关闭奖励": {
+        "inverse": true,
+        "pre_delay": 1000,
+        "recognition": "TemplateMatch",
+        "roi": [1004, 130, 209, 157]
+    },
+    "活动爬塔-命局无归-判断是否存在版本活动": {
+        "action": "Click",
+        "expected": "版本活动",
+        "next": ["活动爬塔-命局无归-点击进入版本活动"],
+        "pre_delay": 1000,
+        "recognition": "OCR",
+        "roi": [3, 81, 209, 639]
+    },
+    "活动爬塔-命局无归-多扫几次": {
+        "max_hit": 5,
+        "recognition": "DirectHit"
+    },
+    "活动爬塔-命局无归-导航-命局无归": {
+        "next": ["活动爬塔-命局无归-识别是否位于活动界面", "[JumpBack]活动爬塔-命局无归-判断是否存在版本活动", "[JumpBack]活动爬塔-命局无归-仅第一次直接进活动总览", "[JumpBack]活动爬塔-命局无归-多扫几次", "[JumpBack]导航-活动总览"],
+        "recognition": "DirectHit"
+    },
+    "活动爬塔-命局无归-开始活动爬塔任务": {
+        "next": ["活动爬塔-命局无归-识别是否进入活动界面", "[JumpBack]活动爬塔-命局无归-点击进入爬塔活动", "[JumpBack]活动爬塔-命局无归-第一次直接进", "[JumpBack]活动爬塔-命局无归-进入活动多扫几次", "[JumpBack]活动爬塔-命局无归-导航-命局无归"],
+        "recognition": "DirectHit"
+    },
+    "活动爬塔-命局无归-点击屏幕继续": {
+        "action": "Custom",
+        "custom_action": "RandomWait",
+        "custom_action_param": {
+            "max": 5,
+            "min": 1
+        },
+        "expected": "点击屏幕|继续",
+        "max_hit": 1,
+        "recognition": "OCR"
+    },
+    "活动爬塔-命局无归-点击式神录": {
+        "action": "Click",
+        "post_delay": 2000,
+        "recognition": "TemplateMatch",
+        "roi": [950, 524, 158, 121],
+        "template": ["活动/每月周期/活动爬塔-2612-命局无归/活动爬塔-命局无归-点击式神录_1.png"]
+    },
+    "活动爬塔-命局无归-点击式神录-ocr": {
+        "action": "Click",
+        "expected": "式神录",
+        "post_delay": 2000,
+        "recognition": "OCR",
+        "roi": [959, 509, 122, 134]
+    },
+    "活动爬塔-命局无归-点击挑战": {
+        "action": "Click",
+        "expected": "挑战|桃战",
+        "next": ["活动爬塔-命局无归-识别活动界面", "[JumpBack]活动爬塔-命局无归-点击屏幕继续", "[JumpBack]活动爬塔-命局无归-继续点击屏幕继续"],
+        "post_delay": 5000,
+        "recognition": "OCR",
+        "roi": [1117, 591, 136, 72],
+        "timeout": 200000
+    },
+    "活动爬塔-命局无归-点击进入爬塔活动": {
+        "action": "Click",
+        "post_delay": 2000,
+        "pre_delay": 1000,
+        "recognition": "TemplateMatch",
+        "roi": [112, 376, 252, 236],
+        "template": ["活动/每月周期/活动爬塔-2612-命局无归/活动爬塔-命局无归-点击进入爬塔活动_1.png"]
+    },
+    "活动爬塔-命局无归-点击进入版本活动": {
+        "action": "Click",
+        "post_delay": 3000,
+        "pre_delay": 1000,
+        "recognition": "TemplateMatch",
+        "roi": [970, 544, 310, 172],
+        "template": ["活动/每月周期/活动爬塔-2612-命局无归/活动爬塔-命局无归-点击进入版本活动_1.png"]
+    },
+    "活动爬塔-命局无归-第一次直接进": {
+        "next": ["活动爬塔-命局无归-导航-命局无归"],
+        "recognition": "DirectHit"
+    },
+    "活动爬塔-命局无归-继续点击屏幕继续": {
+        "action": "Click",
+        "expected": "点击屏幕|继续",
+        "post_delay": 1000,
+        "recognition": "OCR"
+    },
+    "活动爬塔-命局无归-装备御魂": {
+        "max_hit": 1,
+        "next": ["活动爬塔-命局无归-识别是否位于式神录", "[JumpBack]活动爬塔-命局无归-点击式神录", "[JumpBack]活动爬塔-命局无归-点击式神录-ocr"],
+        "recognition": "DirectHit"
+    },
+    "活动爬塔-命局无归-识别挑战": {
+        "action": "Custom",
+        "custom_action": "RandomWait",
+        "custom_action_param": {
+            "max": 10,
+            "min": 1
+        },
+        "expected": "挑战|桃战",
+        "focus": {
+            "Node.Action.Starting": "[debug]开始随机等待",
+            "Node.Action.Succeeded": "[debug]随机等待结束"
+        },
+        "next": ["活动爬塔-命局无归-点击挑战"],
+        "on_error": ["跳过"],
+        "recognition": "OCR",
+        "roi": [1085, 584, 173, 79],
+        "timeout": 200000
+    },
+    "活动爬塔-命局无归-识别是否位于式神录": {
+        "action": "Custom",
+        "custom_action": "SwitchSoul",
+        "custom_action_param": {
+            "group_name": "默认分组",
+            "team_name": "默认队伍"
+        },
+        "expected": "式神录",
+        "next": ["活动爬塔-命局无归-识别是否返回活动界面", "[JumpBack]活动爬塔-命局无归-返回活动界面"],
+        "recognition": "OCR",
+        "roi": [18, 0, 255, 69]
+    },
+    "活动爬塔-命局无归-识别是否位于活动界面": {
+        "next": ["活动爬塔-命局无归-关闭奖励", "[JumpBack]活动爬塔-命局无归-872160"],
+        "post_delay": 2000,
+        "recognition": "TemplateMatch",
+        "roi": [438, 42, 504, 603],
+        "template": ["活动/每月周期/活动爬塔-2612-命局无归/活动爬塔-命局无归-识别是否位于活动界面_1.png"]
+    },
+    "活动爬塔-命局无归-识别是否返回活动界面": {
+        "expected": "罪狱试炼",
+        "focus": {
+            "Node.Recognition.Failed": "活动爬塔-命局无归-活动界面识别失败"
+        },
+        "recognition": "OCR",
+        "roi": [136, 9, 158, 67],
+        "timeout": 200000
+    },
+    "活动爬塔-命局无归-识别是否进入活动界面": {
+        "expected": "罪狱试炼",
+        "next": ["[JumpBack]活动爬塔-命局无归-装备御魂", "活动爬塔-命局无归"],
+        "recognition": "OCR",
+        "roi": [136, 9, 158, 67],
+        "timeout": 200000
+    },
+    "活动爬塔-命局无归-识别活动界面": {
+        "action": "Custom",
+        "custom_action": "ClearHitCount",
+        "custom_action_param": {
+            "node_names": ["活动爬塔-命局无归-点击屏幕继续"]
+        },
+        "expected": "罪狱试炼",
+        "recognition": "OCR",
+        "roi": [136, 9, 158, 67],
+        "timeout": 200000
+    },
+    "活动爬塔-命局无归-返回活动界面": {
+        "action": "Click",
+        "expected": "式神录",
+        "post_delay": 2000,
+        "pre_delay": 100,
+        "recognition": "OCR",
+        "roi": [18, 0, 228, 64],
+        "target": [11, 0, 63, 55]
+    },
+    "活动爬塔-命局无归-进入活动多扫几次": {
+        "max_hit": 5,
+        "recognition": "DirectHit"
+    },
+    "活动爬塔-命局无归-锁定阵容": {
+        "enabled": false,
+        "max_hit": 1,
+        "next": ["通用-锁定阵容"],
+        "recognition": "DirectHit"
+    },
+    "爬塔-命局无归-体力票花光": {
+        "enabled": false,
+        "expected": "^[0OoОо]$",
+        "focus": {
+            "Node.Recognition.Succeeded": "体力票刷完了!!!,任务结束"
+        },
+        "next": ["导航-式神录"],
+        "recognition": "OCR",
+        "roi": [737, 6, 153, 49]
+    },
+    "爬塔-命局无归-活动票花光": {
+        "enabled": false,
+        "expected": "^[0OoОо]$",
+        "focus": {
+            "Node.Recognition.Succeeded": "活动票刷完了!!!,任务结束"
+        },
+        "next": ["导航-式神录"],
+        "recognition": "OCR",
+        "roi": [523, 21, 101, 42]
+    },
+    "爬塔-命局无归-识别挑战次数是否达标": {
+        "custom_recognition": "TaskCounterRecognition",
+        "custom_recognition_param": {
+            "target_count": 10
+        },
+        "enabled": false,
+        "inverse": true,
+        "next": ["导航-式神录"],
+        "recognition": "Custom"
+    }
+}
