@@ -238,7 +238,7 @@
       "Node.Recognition.Succeeded": "突破卷不足,开始探索"
     },
     "max_hit": 1,
-    "next": ["困28防守打法所发生的方式"],
+    "next": ["困28"],
     "recognition": "DirectHit"
   }
 }
