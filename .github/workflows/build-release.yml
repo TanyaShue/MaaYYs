@@ -876,18 +876,37 @@ jobs:
           # agent 的 Android 装载方式（GOOS=android + NDK + vendor 补丁）还没在真机上验证过。
           # 真机验证通过后，在仓库 Settings → Variables 里加 ANDROID_PUBLISH=true 即放开。
           #
+          # 例外：预发布版本（tag 含 alpha/beta/rc/dev）默认放行——它们本来就是给测试者
+          # 验证发布链路的，正好用来看 APK 能不能随 Release 正常发出；正式版本仍要显式开关。
+          #
           # debug 变体永远不发布：它与 release 同 applicationId、只有签名不同，
           # 用户先装了 debug 包，之后正式包会因签名冲突装不上，必须卸载重装。
+          #
+          # 结论同时写进 annotation 和 job summary：日志正文要登录才能看，这两处不用，
+          # 能把「为什么没发布」从翻日志变成一眼可见，并带上判断时用的实际值。
           variant="${{ needs.android.outputs.variant }}"
           publish="${{ vars.ANDROID_PUBLISH }}"
+          prerelease="${{ needs.meta.outputs.is_prerelease }}"
+          if [ -z "$publish" ]; then publish_state="<未设置>"; else publish_state="$publish"; fi
+          echo "variant=$variant | ANDROID_PUBLISH=$publish_state | is_prerelease=$prerelease"
+
           if [ "$variant" != "release" ]; then
-            echo "::warning::Android 产物是 debug 变体（未配置签名 secret），不随 Release 发布"
-          elif [ "$publish" != "true" ]; then
-            echo "::notice::ANDROID_PUBLISH 未设为 true，APK 只保留为 CI artifact，不随 Release 发布"
-          else
-            echo "Android APK 将随 Release 发布，并上传 MirrorChyan"
+            reason="Android 产物是 debug 变体（签名 secret 没有完整生效），不随 Release 发布"
+            level=warning
+          elif [ "$publish" = "true" ] || [ "$prerelease" = "true" ]; then
+            echo "Android APK 将随 Release 发布（variant=release, ANDROID_PUBLISH=$publish_state, is_prerelease=$prerelease）"
+            echo "| Android APK | ✅ 随 Release 发布 | variant=release, ANDROID_PUBLISH=$publish_state, is_prerelease=$prerelease |" >> "$GITHUB_STEP_SUMMARY"
             exit 0
+          else
+            reason="ANDROID_PUBLISH 未设为 true（当前：$publish_state），APK 只保留为 CI artifact"
+            level=notice
           fi
+          echo "::${level}::${reason}"
+          {
+            echo "| Android APK | ⛔ 未随 Release 发布 | variant=$variant, ANDROID_PUBLISH=$publish_state, is_prerelease=$prerelease |"
+            echo ""
+            echo "原因：${reason}"
+          } >> "$GITHUB_STEP_SUMMARY"
           rm -f assets/*.apk
 
       - name: Verify release artifacts
