@@ -751,6 +751,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          # 4 个 secret 读到空时这里只有 0；只打长度、不打值，是 debug 降级的唯一线索
+          echo "signing secrets: base64=${#ANDROID_KEYSTORE_BASE64} store=${#ANDROID_KEYSTORE_PASSWORD} alias=${#ANDROID_KEY_ALIAS} key=${#ANDROID_KEY_PASSWORD}"
           values=(
             "$ANDROID_KEYSTORE_BASE64"
             "$ANDROID_KEYSTORE_PASSWORD"
@@ -764,6 +766,7 @@ jobs:
 
           if [[ "$configured" -eq 0 ]]; then
             echo "No release keystore configured; building a debug-signed APK."
+            echo "::warning::4 个 Android 签名 secret 全部读不到（长度见 signing secrets 一行）。请确认它们配在 Settings → Secrets and variables → Actions → Secrets 页签、仓库是 TanyaShue/MaaYYs，且名字逐字为 ANDROID_KEYSTORE_BASE64 / ANDROID_KEYSTORE_PASSWORD / ANDROID_KEY_ALIAS / ANDROID_KEY_PASSWORD。"
             echo "gradle_task=assembleDebug" >> "$GITHUB_OUTPUT"
             echo "variant=debug" >> "$GITHUB_OUTPUT"
             echo "suffix=-debug" >> "$GITHUB_OUTPUT"
