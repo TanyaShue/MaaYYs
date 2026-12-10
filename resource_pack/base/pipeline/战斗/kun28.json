@@ -226,7 +226,7 @@
   "肝绘卷-识别突破卷是否大于20": {
     "expected": "^(2[1-9]|30)\\/30$",
     "focus": {
-      "Node.Recognition.Succeeded": "开始突破"
+      "Node.Recognition.Succeeded": "开始突破打打算打打实打实大师大苏打"
     },
     "max_hit": 1,
     "next": ["自动结界"],
