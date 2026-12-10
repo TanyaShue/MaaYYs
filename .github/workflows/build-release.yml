@@ -138,13 +138,17 @@ jobs:
           # 重跑或 main 已领先时 push 会被拒（non-fast-forward）。
           # 这种情况下版本更新其实已经落地过，跳过 push 而不是让整个 job 失败，
           # 否则 build/package/release 会被连锁跳过（重跑 beta4 时踩过）。
+          # ⚠️ 跳过 push 时**必须输出一个远端可达的 SHA**：本地 HEAD 此刻是只存在于
+          # runner 上的新提交，下游 checkout 拿它去 fetch 会报
+          # `upload-pack: not our ref`（重跑 beta5 时踩过）。
           git fetch origin main
           if git merge-base --is-ancestor origin/main HEAD; then
             git push origin HEAD:main
+            echo "commit_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
           else
-            echo "::warning::origin/main 已领先于当前提交（重跑或版本已更新），跳过 push"
+            echo "::warning::origin/main 已领先于当前提交（重跑或版本已更新），跳过 push；下游回退到 ${{ github.sha }}"
+            echo "commit_sha=${{ github.sha }}" >> "$GITHUB_OUTPUT"
           fi
-          echo "commit_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
   build:
     name: Build ${{ matrix.os }}-${{ matrix.arch }}
