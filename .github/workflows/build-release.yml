@@ -130,8 +130,20 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add interface.json
-          git commit -m "ci: Update version to ${{ needs.meta.outputs.tag }} [skip changelog]" || echo "No changes to commit"
-          git push origin HEAD:main
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "ci: Update version to ${{ needs.meta.outputs.tag }} [skip changelog]"
+          fi
+          # 重跑或 main 已领先时 push 会被拒（non-fast-forward）。
+          # 这种情况下版本更新其实已经落地过，跳过 push 而不是让整个 job 失败，
+          # 否则 build/package/release 会被连锁跳过（重跑 beta4 时踩过）。
+          git fetch origin main
+          if git merge-base --is-ancestor origin/main HEAD; then
+            git push origin HEAD:main
+          else
+            echo "::warning::origin/main 已领先于当前提交（重跑或版本已更新），跳过 push"
+          fi
           echo "commit_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
   build:
