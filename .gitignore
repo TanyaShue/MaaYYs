@@ -29,3 +29,6 @@
 *.jks
 *.keystore
 *.jks.b64
+
+# 本地日志分析临时目录（AI 调试产物，不入库）
+/AI_test/

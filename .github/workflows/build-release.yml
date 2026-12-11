@@ -130,9 +130,25 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add interface.json
-          git commit -m "ci: Update version to ${{ needs.meta.outputs.tag }} [skip changelog]" || echo "No changes to commit"
-          git push origin HEAD:main
-          echo "commit_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "ci: Update version to ${{ needs.meta.outputs.tag }} [skip changelog]"
+          fi
+          # 重跑或 main 已领先时 push 会被拒（non-fast-forward）。
+          # 这种情况下版本更新其实已经落地过，跳过 push 而不是让整个 job 失败，
+          # 否则 build/package/release 会被连锁跳过（重跑 beta4 时踩过）。
+          # ⚠️ 跳过 push 时**必须输出一个远端可达的 SHA**：本地 HEAD 此刻是只存在于
+          # runner 上的新提交，下游 checkout 拿它去 fetch 会报
+          # `upload-pack: not our ref`（重跑 beta5 时踩过）。
+          git fetch origin main
+          if git merge-base --is-ancestor origin/main HEAD; then
+            git push origin HEAD:main
+            echo "commit_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::origin/main 已领先于当前提交（重跑或版本已更新），跳过 push；下游回退到 ${{ github.sha }}"
+            echo "commit_sha=${{ github.sha }}" >> "$GITHUB_OUTPUT"
+          fi
 
   build:
     name: Build ${{ matrix.os }}-${{ matrix.arch }}
@@ -751,6 +767,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          # 4 个 secret 读到空时这里只有 0；只打长度、不打值，是 debug 降级的唯一线索
+          echo "signing secrets: base64=${#ANDROID_KEYSTORE_BASE64} store=${#ANDROID_KEYSTORE_PASSWORD} alias=${#ANDROID_KEY_ALIAS} key=${#ANDROID_KEY_PASSWORD}"
           values=(
             "$ANDROID_KEYSTORE_BASE64"
             "$ANDROID_KEYSTORE_PASSWORD"
@@ -764,6 +782,7 @@ jobs:
 
           if [[ "$configured" -eq 0 ]]; then
             echo "No release keystore configured; building a debug-signed APK."
+            echo "::warning::4 个 Android 签名 secret 全部读不到（长度见 signing secrets 一行）。请确认它们配在 Settings → Secrets and variables → Actions → Secrets 页签、仓库是 TanyaShue/MaaYYs，且名字逐字为 ANDROID_KEYSTORE_BASE64 / ANDROID_KEYSTORE_PASSWORD / ANDROID_KEY_ALIAS / ANDROID_KEY_PASSWORD。"
             echo "gradle_task=assembleDebug" >> "$GITHUB_OUTPUT"
             echo "variant=debug" >> "$GITHUB_OUTPUT"
             echo "suffix=-debug" >> "$GITHUB_OUTPUT"
@@ -876,18 +895,37 @@ jobs:
           # agent 的 Android 装载方式（GOOS=android + NDK + vendor 补丁）还没在真机上验证过。
           # 真机验证通过后，在仓库 Settings → Variables 里加 ANDROID_PUBLISH=true 即放开。
           #
+          # 例外：预发布版本（tag 含 alpha/beta/rc/dev）默认放行——它们本来就是给测试者
+          # 验证发布链路的，正好用来看 APK 能不能随 Release 正常发出；正式版本仍要显式开关。
+          #
           # debug 变体永远不发布：它与 release 同 applicationId、只有签名不同，
           # 用户先装了 debug 包，之后正式包会因签名冲突装不上，必须卸载重装。
+          #
+          # 结论同时写进 annotation 和 job summary：日志正文要登录才能看，这两处不用，
+          # 能把「为什么没发布」从翻日志变成一眼可见，并带上判断时用的实际值。
           variant="${{ needs.android.outputs.variant }}"
           publish="${{ vars.ANDROID_PUBLISH }}"
+          prerelease="${{ needs.meta.outputs.is_prerelease }}"
+          if [ -z "$publish" ]; then publish_state="<未设置>"; else publish_state="$publish"; fi
+          echo "variant=$variant | ANDROID_PUBLISH=$publish_state | is_prerelease=$prerelease"
+
           if [ "$variant" != "release" ]; then
-            echo "::warning::Android 产物是 debug 变体（未配置签名 secret），不随 Release 发布"
-          elif [ "$publish" != "true" ]; then
-            echo "::notice::ANDROID_PUBLISH 未设为 true，APK 只保留为 CI artifact，不随 Release 发布"
-          else
-            echo "Android APK 将随 Release 发布，并上传 MirrorChyan"
+            reason="Android 产物是 debug 变体（签名 secret 没有完整生效），不随 Release 发布"
+            level=warning
+          elif [ "$publish" = "true" ] || [ "$prerelease" = "true" ]; then
+            echo "Android APK 将随 Release 发布（variant=release, ANDROID_PUBLISH=$publish_state, is_prerelease=$prerelease）"
+            echo "| Android APK | ✅ 随 Release 发布 | variant=release, ANDROID_PUBLISH=$publish_state, is_prerelease=$prerelease |" >> "$GITHUB_STEP_SUMMARY"
             exit 0
+          else
+            reason="ANDROID_PUBLISH 未设为 true（当前：$publish_state），APK 只保留为 CI artifact"
+            level=notice
           fi
+          echo "::${level}::${reason}"
+          {
+            echo "| Android APK | ⛔ 未随 Release 发布 | variant=$variant, ANDROID_PUBLISH=$publish_state, is_prerelease=$prerelease |"
+            echo ""
+            echo "原因：${reason}"
+          } >> "$GITHUB_STEP_SUMMARY"
           rm -f assets/*.apk
 
       - name: Verify release artifacts
