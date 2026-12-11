@@ -16,7 +16,7 @@
     },
     "组队刷本-房主-OCR点击挑战": {
         "action": "Click",
-        "expected": "挑战",
+        "expected": "^挑战$",
         "next": ["组队刷本-房主-循环"],
         "post_delay": 3000,
         "pre_wait_freezes": 200,
@@ -24,7 +24,7 @@
         "roi": [925, 552, 355, 168]
     },
     "组队刷本-房主-OCR识别挑战": {
-        "expected": "挑战",
+        "expected": "^挑战$",
         "next": ["组队刷本-房主-计数", "组队刷本-任务结束"],
         "post_delay": 3000,
         "pre_wait_freezes": 200,
