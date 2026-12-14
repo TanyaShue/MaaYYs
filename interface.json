@@ -62,6 +62,14 @@
       ]
     },
     {
+      "name": "雷电",
+      "label": "雷电(雷电游戏中心下载的选这个)",
+      "path": [
+        "./resource_pack/base",
+        "./resource_pack/leidian"
+      ]
+    },
+    {
       "name": "bilibili服",
       "label": "B站服",
       "path": [
