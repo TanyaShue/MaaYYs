@@ -1,788 +1,392 @@
 {
-  "英杰试炼": {
-    "next": [
-      "英杰试炼-确保位于英杰试炼",
-      "[JumpBack]导航-英杰试炼"
-    ],
-    "recognition": "DirectHit"
-  },
-  "英杰试炼-关闭经验加成": {
-    "max_hit": 1,
-    "next": [
-      "英杰试炼-识别经验加成界面并关闭加成",
-      "[JumpBack]英杰试炼-点击加成"
-    ],
-    "recognition": "DirectHit"
-  },
-  "英杰试炼-关闭经验加成界面": {
-    "expected": "战斗胜利获得的经验增加",
-    "inverse": true,
-    "recognition": "OCR",
-    "roi": [
-      423,
-      129,
-      355,
-      330
-    ]
-  },
-  "英杰试炼-关闭经验加成界面-点击旁边": {
-    "action": "Click",
-    "post_delay": 2000,
-    "recognition": "DirectHit",
-    "target": [
-      1179,
-      239,
-      97,
-      119
-    ]
-  },
-  "英杰试炼-刷完试炼卷": {
-    "expected": "^0{1,2}/50$",
-    "next": [
-      "导航-庭院"
-    ],
-    "recognition": "OCR",
-    "roi": [
-      709,
-      22,
-      131,
-      39
-    ]
-  },
-  "英杰试炼-开启经验加成": {
-    "max_hit": 1,
-    "next": [
-      "英杰试炼-识别经验加成界面并开启加成",
-      "[JumpBack]英杰试炼-点击加成"
-    ],
-    "recognition": "DirectHit"
-  },
-  "英杰试炼-开始挑战": {
-    "action": "Click",
-    "expected": "开始挑战",
-    "recognition": "OCR",
-    "roi": [
-      677,
-      405,
-      165,
-      52
-    ]
-  },
-  "英杰试炼-御灵-开始挑战": {
-    "action": "Click",
-    "next": [
-      "英杰试炼-确保从战斗中返回",
-      "[JumpBack]战斗-从战斗中返回"
-    ],
-    "post_delay": 5000,
-    "recognition": "TemplateMatch",
-    "roi": [
-      1018,
-      518,
-      257,
-      197
-    ],
-    "template": [
-      "战斗/英杰试炼/英杰试炼-源赖光-鬼兵演武-开始挑战_1.png"
-    ],
-    "timeout": 180000
-  },
-  "英杰试炼-战斗后点击屏幕继续": {
-    "action": "Click",
-    "expected": "点击屏幕继续",
-    "recognition": "OCR",
-    "roi": [
-      504,
-      663,
-      275,
-      53
-    ]
-  },
-  "英杰试炼-源赖光-兵藏秘境": {
-    "next": [
-      "英杰试炼-确保位于兵藏秘境",
-      "[JumpBack]英杰试炼-点击兵藏秘境"
-    ],
-    "recognition": "DirectHit"
-  },
-  "英杰试炼-源赖光-点击传承试炼": {
-    "action": "Click",
-    "expected": "传承试炼",
-    "post_delay": 2000,
-    "recognition": "OCR",
-    "roi": [
-      273,
-      205,
-      85,
-      254
-    ]
-  },
-  "英杰试炼-源赖光-点击鬼兵演武": {
-    "action": "Click",
-    "expected": "鬼兵演武",
-    "post_delay": 2000,
-    "recognition": "OCR",
-    "roi": [
-      47,
-      284,
-      113,
-      249
-    ]
-  },
-  "英杰试炼-源赖光-确保位于传承试炼": {
-    "expected": "传承试炼",
-    "next": [
-      "英杰试炼-确保位于式神录-装备御魂",
-      "[JumpBack]英杰试炼-点击式神录"
-    ],
-    "recognition": "OCR",
-    "roi": [
-      0,
-      0,
-      396,
-      120
-    ]
-  },
-  "英杰试炼-源赖光-确保位于鬼兵演武": {
-    "expected": "鬼兵演武",
-    "next": [
-      "英杰试炼-确保位于式神录-装备御魂",
-      "[JumpBack]英杰试炼-点击式神录"
-    ],
-    "recognition": "OCR",
-    "roi": [
-      0,
-      0,
-      396,
-      120
-    ]
-  },
-  "英杰试炼-源赖光-鬼兵演武": {
-    "next": [
-      "英杰试炼-源赖光-确保位于鬼兵演武",
-      "[JumpBack]英杰试炼-源赖光-点击鬼兵演武"
-    ],
-    "recognition": "DirectHit"
-  },
-  "英杰试炼-点击从式神录返回": {
-    "action": "Click",
-    "expected": "式神录",
-    "post_delay": 1000,
-    "recognition": "OCR",
-    "roi": [
-      80,
-      1,
-      138,
-      56
-    ],
-    "target": [
-      23,
-      11,
-      39,
-      40
-    ]
-  },
-  "英杰试炼-点击兵藏秘境": {
-    "action": "Click",
-    "expected": "兵藏|秘|境",
-    "post_delay": 2000,
-    "recognition": "OCR",
-    "roi": [
-      1082,
-      332,
-      51,
-      170
-    ]
-  },
-  "英杰试炼-点击准备": {
-    "action": "Click",
-    "expected": "准备",
-    "recognition": "OCR",
-    "roi": [
-      1123,
-      546,
-      108,
-      81
-    ]
-  },
-  "英杰试炼-点击切换英杰": {
-    "action": "Click",
-    "recognition": "TemplateMatch",
-    "roi": [
-      2,
-      74,
-      177,
-      157
-    ],
-    "template": [
-      "英杰试炼/英杰试炼-点击切换英杰_1.png",
-      "英杰试炼/英杰试炼-点击切换英杰_2.png"
-    ]
-  },
-  "英杰试炼-点击加成": {
-    "action": "Click",
-    "post_delay": 2000,
-    "recognition": "TemplateMatch",
-    "roi": [
-      738,
-      0,
-      168,
-      106
-    ],
-    "template": [
-      "战斗/英杰试炼/英杰试炼-点击加成_1.png",
-      "战斗/英杰试炼/英杰试炼-点击加成_2.png"
-    ]
-  },
-  "英杰试炼-点击式神录": {
-    "action": "Click",
-    "post_delay": 2000,
-    "recognition": "TemplateMatch",
-    "roi": [
-      887,
-      518,
-      218,
-      130
-    ],
-    "template": [
-      "战斗/英杰试炼/英杰试炼-点击式神录_1.png",
-      "战斗/英杰试炼/英杰试炼-点击式神录_2.png"
-    ]
-  },
-  "英杰试炼-点击挑战": {
-    "action": "Click",
-    "expected": "挑战",
-    "recognition": "OCR",
-    "roi": [
-      1111,
-      589,
-      131,
-      67
-    ]
-  },
-  "英杰试炼-点击梦墟秘境": {
-    "action": "Click",
-    "expected": "梦墟秘境",
-    "recognition": "OCR",
-    "roi": [
-      1055,
-      276,
-      74,
-      254
-    ]
-  },
-  "英杰试炼-点击源赖光": {
-    "action": "Click",
-    "enabled": false,
-    "recognition": "TemplateMatch",
-    "roi": [
-      105,
-      59,
-      385,
-      643
-    ],
-    "template": [
-      "英杰试炼/英杰试炼-点击源赖光_1.png"
-    ]
-  },
-  "英杰试炼-点击目标祝福": {
-    "action": "Click",
-    "expected": "万刃",
-    "next": [
-      "英杰试炼-祝福-点击确定"
-    ],
-    "post_delay": 2000,
-    "recognition": "OCR",
-    "roi": [
-      53,
-      348,
-      1154,
-      72
-    ]
-  },
-  "英杰试炼-点击藤原道长": {
-    "action": "Click",
-    "enabled": false,
-    "post_delay": 2000,
-    "recognition": "TemplateMatch",
-    "roi": [
-      443,
-      16,
-      374,
-      697
-    ],
-    "template": [
-      "英杰试炼/英杰试炼-点击藤原道长_1.png"
-    ]
-  },
-  "英杰试炼-确保从战斗中返回": {
-    "expected": "鬼兵演武|传承试炼",
-    "post_delay": 1000,
-    "recognition": "OCR",
-    "roi": [
-      142,
-      8,
-      147,
-      55
-    ],
-    "timeout": 2000000
-  },
-  "英杰试炼-确保位于兵藏秘境": {
-    "expected": "兵藏秘境",
-    "next": [
-      "英杰试炼-确保试炼卷数量大于0",
-      "英杰试炼-识别是否刷完试炼卷"
-    ],
-    "on_error": [
-      "导航-庭院"
-    ],
-    "recognition": "OCR",
-    "roi": [
-      142,
-      8,
-      147,
-      55
-    ],
-    "timeout": 5000
-  },
-  "英杰试炼-确保位于式神录-装备御魂": {
-    "action": "Custom",
-    "custom_action": "SwitchSoul",
-    "custom_action_param": {
-      "group_name": "默认分组",
-      "team_name": "默认队伍"
+    "英杰试炼": {
+        "next": ["英杰试炼-确保位于英杰试炼", "[JumpBack]导航-英杰试炼"],
+        "recognition": "DirectHit"
     },
-    "expected": "式神录",
-    "next": [
-      "英杰试炼-确保返回兵藏秘境",
-      "[JumpBack]英杰试炼-点击从式神录返回",
-      "英杰试炼-确保返回梦墟秘境",
-      "英杰试炼-确保返回鬼兵演武",
-      "英杰试炼-确保返回传承试炼"
-    ],
-    "recognition": "OCR",
-    "roi": [
-      86,
-      2,
-      119,
-      53
-    ]
-  },
-  "英杰试炼-确保位于梦墟秘境": {
-    "expected": "梦墟秘境",
-    "next": [
-      "英杰试炼-确保试炼卷数量大于0",
-      "英杰试炼-识别是否刷完试炼卷"
-    ],
-    "on_error": [
-      "导航-庭院"
-    ],
-    "post_delay": 1000,
-    "recognition": "OCR",
-    "roi": [
-      142,
-      8,
-      147,
-      55
-    ],
-    "timeout": 5000
-  },
-  "英杰试炼-确保位于英杰试炼": {
-    "expected": "英杰试炼",
-    "next": [
-      "英杰试炼-确保位于选择英杰界面",
-      "[JumpBack]英杰试炼-点击切换英杰"
-    ],
-    "post_delay": 2000,
-    "recognition": "OCR",
-    "replace": [
-      [
-        "傑",
-        "杰"
-      ]
-    ],
-    "roi": [
-      151,
-      16,
-      135,
-      45
-    ]
-  },
-  "英杰试炼-确保位于选择英杰界面": {
-    "expected": "选择英杰",
-    "next": [
-      "英杰试炼-选中源赖光",
-      "[JumpBack]英杰试炼-点击源赖光",
-      "英杰试炼-选中藤原道长",
-      "[JumpBack]英杰试炼-点击藤原道长"
-    ],
-    "post_delay": 2000,
-    "recognition": "OCR",
-    "replace": [
-      [
-        "傑",
-        "杰"
-      ]
-    ],
-    "roi": [
-      135,
-      0,
-      191,
-      84
-    ]
-  },
-  "英杰试炼-确保试炼卷数量大于0": {
-    "expected": "^(?:[1-9]|[1-9]\\d)/50$",
-    "next": [
-      "英杰试炼-确保位于式神录-装备御魂",
-      "[JumpBack]英杰试炼-点击式神录"
-    ],
-    "recognition": "OCR",
-    "roi": [
-      709,
-      22,
-      131,
-      39
-    ]
-  },
-  "英杰试炼-确保返回传承试炼": {
-    "expected": "传承试炼",
-    "next": [
-      "英杰试炼-识别御灵等级",
-      "[JumpBack]英杰试炼-开启经验加成",
-      "[JumpBack]英杰试炼-锁定阵容",
-      "[JumpBack]英杰试炼-御灵-开始挑战"
-    ],
-    "post_delay": 1000,
-    "recognition": "OCR",
-    "roi": [
-      142,
-      8,
-      147,
-      55
-    ],
-    "timeout": 2000000
-  },
-  "英杰试炼-确保返回兵藏秘境": {
-    "expected": "兵藏秘境",
-    "next": [
-      "英杰试炼-刷完试炼卷",
-      "[JumpBack]英杰试炼-开始挑战",
-      "[JumpBack]英杰试炼-点击挑战",
-      "[JumpBack]英杰试炼-点击准备",
-      "[JumpBack]英杰试炼-选择祝福",
-      "[JumpBack]英杰试炼-识别挑战失败",
-      "[JumpBack]英杰试炼-战斗后点击屏幕继续"
-    ],
-    "rate_limit": 3000,
-    "recognition": "OCR",
-    "roi": [
-      150,
-      12,
-      140,
-      52
-    ],
-    "timeout": 2000000
-  },
-  "英杰试炼-确保返回梦墟秘境": {
-    "expected": "梦墟秘境",
-    "next": [
-      "英杰试炼-刷完试炼卷",
-      "[JumpBack]英杰试炼-开始挑战",
-      "[JumpBack]英杰试炼-点击挑战",
-      "[JumpBack]英杰试炼-点击准备",
-      "[JumpBack]英杰试炼-选择祝福",
-      "[JumpBack]英杰试炼-识别挑战失败",
-      "[JumpBack]英杰试炼-战斗后点击屏幕继续"
-    ],
-    "post_delay": 1000,
-    "recognition": "OCR",
-    "roi": [
-      142,
-      8,
-      147,
-      55
-    ],
-    "timeout": 2000000
-  },
-  "英杰试炼-确保返回鬼兵演武": {
-    "expected": "鬼兵演武",
-    "next": [
-      "英杰试炼-识别御灵等级",
-      "[JumpBack]英杰试炼-开启经验加成",
-      "[JumpBack]英杰试炼-锁定阵容",
-      "[JumpBack]英杰试炼-御灵-开始挑战"
-    ],
-    "post_delay": 1000,
-    "recognition": "OCR",
-    "roi": [
-      142,
-      8,
-      147,
-      55
-    ],
-    "timeout": 2000000
-  },
-  "英杰试炼-确保重置": {
-    "expected": "确认重置",
-    "inverse": true,
-    "pre_delay": 1000,
-    "recognition": "OCR",
-    "roi": [
-      671,
-      405,
-      173,
-      57
-    ]
-  },
-  "英杰试炼-确定重置": {
-    "action": "Click",
-    "expected": "确认重置",
-    "next": [
-      "英杰试炼-确保重置",
-      "[JumpBack]英杰试炼-确定重置1"
-    ],
-    "pre_delay": 1000,
-    "recognition": "OCR",
-    "roi": [
-      671,
-      405,
-      173,
-      57
-    ]
-  },
-  "英杰试炼-确定重置1": {
-    "action": "Click",
-    "expected": "确认重置",
-    "pre_delay": 1000,
-    "recognition": "OCR",
-    "roi": [
-      671,
-      405,
-      173,
-      57
-    ]
-  },
-  "英杰试炼-祝福-点击确定": {
-    "action": "Click",
-    "expected": "确定",
-    "post_delay": 2000,
-    "recognition": "OCR",
-    "roi": [
-      571,
-      625,
-      131,
-      53
-    ]
-  },
-  "英杰试炼-藤原道长-传承试炼": {
-    "next": [
-      "英杰试炼-源赖光-确保位于传承试炼",
-      "[JumpBack]英杰试炼-源赖光-点击传承试炼"
-    ],
-    "recognition": "DirectHit"
-  },
-  "英杰试炼-藤原道长-梦墟秘境": {
-    "next": [
-      "英杰试炼-确保位于梦墟秘境",
-      "[JumpBack]英杰试炼-点击梦墟秘境"
-    ],
-    "recognition": "DirectHit"
-  },
-  "英杰试炼-识别御灵等级": {
-    "expected": "60",
-    "focus": {
-      "Node.Recognition.Succeeded": "达到60级! 回到庭院"
+    "英杰试炼-关闭经验加成": {
+        "max_hit": 1,
+        "next": ["英杰试炼-识别经验加成界面并关闭加成", "[JumpBack]英杰试炼-点击加成"],
+        "recognition": "DirectHit"
     },
-    "next": [
-      "[JumpBack]英杰试炼-关闭经验加成",
-      "导航-庭院"
-    ],
-    "recognition": "OCR",
-    "roi": [
-      100,
-      464,
-      128,
-      57
-    ]
-  },
-  "英杰试炼-识别挑战失败": {
-    "expected": "再次挑战|提升式神|提上阴阳师",
-    "next": [
-      "英杰试炼-返回秘境",
-      "[JumpBack]英杰试炼-战斗后点击屏幕继续"
-    ],
-    "recognition": "OCR",
-    "roi": [
-      256,
-      537,
-      766,
-      69
-    ]
-  },
-  "英杰试炼-识别是否刷完试炼卷": {
-    "expected": "0/50",
-    "next": [
-      "导航-庭院"
-    ],
-    "recognition": "OCR",
-    "roi": [
-      716,
-      3,
-      124,
-      73
-    ]
-  },
-  "英杰试炼-识别经验加成界面并关闭加成": {
-    "action": "Custom",
-    "custom_action": "BonusToggleAction",
-    "custom_action_param": {
-      "exp_100%": false,
-      "exp_50%": false
+    "英杰试炼-关闭经验加成界面": {
+        "expected": "战斗胜利获得的经验增加",
+        "inverse": true,
+        "recognition": "OCR",
+        "roi": [423, 129, 355, 330]
     },
-    "expected": "战斗胜利获得的经验增加",
-    "next": [
-      "英杰试炼-关闭经验加成界面",
-      "[JumpBack]英杰试炼-关闭经验加成界面-点击旁边"
-    ],
-    "recognition": "OCR",
-    "roi": [
-      423,
-      129,
-      355,
-      330
-    ]
-  },
-  "英杰试炼-识别经验加成界面并开启加成": {
-    "action": "Custom",
-    "custom_action": "BonusToggleAction",
-    "custom_action_param": {
-      "exp_100%": true,
-      "exp_50%": true
+    "英杰试炼-关闭经验加成界面-点击旁边": {
+        "action": "Click",
+        "post_delay": 2000,
+        "recognition": "DirectHit",
+        "target": [1179, 239, 97, 119]
     },
-    "expected": "战斗胜利获得的经验增加",
-    "next": [
-      "英杰试炼-关闭经验加成界面",
-      "[JumpBack]英杰试炼-关闭经验加成界面-点击旁边"
-    ],
-    "recognition": "OCR",
-    "roi": [
-      423,
-      129,
-      355,
-      330
-    ]
-  },
-  "英杰试炼-返回秘境": {
-    "expected": "兵藏秘境|梦墟秘境",
-    "next": [
-      "英杰试炼-确定重置",
-      "[JumpBack]英杰试炼-重置进度"
-    ],
-    "rate_limit": 3000,
-    "recognition": "OCR",
-    "roi": [
-      142,
-      11,
-      150,
-      49
-    ],
-    "timeout": 2000000
-  },
-  "英杰试炼-选中源赖光": {
-    "enabled": false,
-    "expected": "武道精进",
-    "next": [
-      "英杰试炼-源赖光-兵藏秘境",
-      "英杰试炼-源赖光-鬼兵演武"
-    ],
-    "post_delay": 1000,
-    "recognition": "OCR",
-    "roi": [
-      1056,
-      606,
-      222,
-      114
-    ]
-  },
-  "英杰试炼-选中第一个祝福": {
-    "action": "Click",
-    "expected": "请选择奖励",
-    "next": [
-      "英杰试炼-祝福-点击确定"
-    ],
-    "post_delay": 2000,
-    "recognition": "OCR",
-    "roi": [
-      518,
-      36,
-      235,
-      69
-    ],
-    "target": [
-      67,
-      424,
-      246,
-      162
-    ]
-  },
-  "英杰试炼-选中藤原道长": {
-    "enabled": false,
-    "expected": "音律精进",
-    "next": [
-      "英杰试炼-藤原道长-梦墟秘境",
-      "英杰试炼-藤原道长-传承试炼"
-    ],
-    "post_delay": 2000,
-    "recognition": "OCR",
-    "roi": [
-      1108,
-      631,
-      165,
-      89
-    ]
-  },
-  "英杰试炼-选择祝福": {
-    "expected": "请选择奖励",
-    "next": [
-      "英杰试炼-点击目标祝福"
-    ],
-    "on_error": [
-      "英杰试炼-选中第一个祝福"
-    ],
-    "recognition": "OCR",
-    "roi": [
-      522,
-      39,
-      247,
-      67
-    ],
-    "timeout": 5000
-  },
-  "英杰试炼-重置进度": {
-    "action": "Click",
-    "expected": "重置",
-    "recognition": "OCR",
-    "roi": [
-      1153,
-      78,
-      59,
-      30
-    ]
-  },
-  "英杰试炼-锁定阵容": {
-    "action": "Click",
-    "max_hit": 1,
-    "post_delay": 1000,
-    "recognition": "TemplateMatch",
-    "roi": [
-      775,
-      621,
-      110,
-      85
-    ],
-    "template": [
-      "战斗/英杰试炼/英杰试炼-源赖光-锁定阵容_1.png"
-    ]
-  }
+    "英杰试炼-刷完试炼卷": {
+        "expected": "^0*/200$",
+        "next": ["导航-庭院"],
+        "recognition": "OCR",
+        "roi": [709, 22, 131, 39]
+    },
+    "英杰试炼-开启经验加成": {
+        "max_hit": 1,
+        "next": ["英杰试炼-识别经验加成界面并开启加成", "[JumpBack]英杰试炼-点击加成"],
+        "recognition": "DirectHit"
+    },
+    "英杰试炼-开始挑战": {
+        "action": "Click",
+        "expected": "开始挑战",
+        "recognition": "OCR",
+        "roi": [677, 405, 165, 52]
+    },
+    "英杰试炼-御灵-开始挑战": {
+        "action": "Click",
+        "next": ["英杰试炼-确保从战斗中返回", "[JumpBack]战斗-从战斗中返回"],
+        "post_delay": 5000,
+        "recognition": "TemplateMatch",
+        "roi": [1018, 518, 257, 197],
+        "template": ["战斗/英杰试炼/英杰试炼-源赖光-鬼兵演武-开始挑战_1.png"],
+        "timeout": 180000
+    },
+    "英杰试炼-战斗后点击屏幕继续": {
+        "action": "Click",
+        "expected": "点击屏幕继续",
+        "recognition": "OCR",
+        "roi": [504, 663, 275, 53]
+    },
+    "英杰试炼-源赖光-兵藏秘境": {
+        "next": ["英杰试炼-确保位于兵藏秘境", "[JumpBack]英杰试炼-点击兵藏秘境"],
+        "recognition": "DirectHit"
+    },
+    "英杰试炼-源赖光-点击传承试炼": {
+        "action": "Click",
+        "expected": "传承试炼",
+        "post_delay": 2000,
+        "recognition": "OCR",
+        "roi": [273, 205, 85, 254]
+    },
+    "英杰试炼-源赖光-点击鬼兵演武": {
+        "action": "Click",
+        "expected": "鬼兵演武",
+        "post_delay": 2000,
+        "recognition": "OCR",
+        "roi": [47, 284, 113, 249]
+    },
+    "英杰试炼-源赖光-确保位于传承试炼": {
+        "expected": "传承试炼",
+        "next": ["英杰试炼-确保位于式神录-装备御魂", "[JumpBack]英杰试炼-点击式神录"],
+        "recognition": "OCR",
+        "roi": [0, 0, 396, 120]
+    },
+    "英杰试炼-源赖光-确保位于鬼兵演武": {
+        "expected": "鬼兵演武",
+        "next": ["英杰试炼-确保位于式神录-装备御魂", "[JumpBack]英杰试炼-点击式神录"],
+        "recognition": "OCR",
+        "roi": [0, 0, 396, 120]
+    },
+    "英杰试炼-源赖光-鬼兵演武": {
+        "next": ["英杰试炼-源赖光-确保位于鬼兵演武", "[JumpBack]英杰试炼-源赖光-点击鬼兵演武"],
+        "recognition": "DirectHit"
+    },
+    "英杰试炼-点击从式神录返回": {
+        "action": "Click",
+        "expected": "式神录",
+        "post_delay": 1000,
+        "recognition": "OCR",
+        "roi": [80, 1, 138, 56],
+        "target": [23, 11, 39, 40]
+    },
+    "英杰试炼-点击兵藏秘境": {
+        "action": "Click",
+        "expected": "兵藏|秘|境",
+        "post_delay": 2000,
+        "recognition": "OCR",
+        "roi": [1082, 332, 51, 170]
+    },
+    "英杰试炼-点击准备": {
+        "action": "Click",
+        "expected": "准备",
+        "recognition": "OCR",
+        "roi": [1123, 546, 108, 81]
+    },
+    "英杰试炼-点击切换英杰": {
+        "action": "Click",
+        "recognition": "TemplateMatch",
+        "roi": [2, 74, 177, 157],
+        "template": ["英杰试炼/英杰试炼-点击切换英杰_1.png", "英杰试炼/英杰试炼-点击切换英杰_2.png"]
+    },
+    "英杰试炼-点击加成": {
+        "action": "Click",
+        "post_delay": 2000,
+        "recognition": "TemplateMatch",
+        "roi": [738, 0, 168, 106],
+        "template": ["战斗/英杰试炼/英杰试炼-点击加成_1.png", "战斗/英杰试炼/英杰试炼-点击加成_2.png"]
+    },
+    "英杰试炼-点击式神录": {
+        "action": "Click",
+        "post_delay": 2000,
+        "recognition": "TemplateMatch",
+        "roi": [887, 518, 218, 130],
+        "template": ["战斗/英杰试炼/英杰试炼-点击式神录_1.png", "战斗/英杰试炼/英杰试炼-点击式神录_2.png"]
+    },
+    "英杰试炼-点击挑战": {
+        "action": "Click",
+        "expected": "挑战",
+        "recognition": "OCR",
+        "roi": [1111, 589, 131, 67]
+    },
+    "英杰试炼-点击梦墟秘境": {
+        "action": "Click",
+        "expected": "梦墟秘境",
+        "recognition": "OCR",
+        "roi": [1055, 276, 74, 254]
+    },
+    "英杰试炼-点击源赖光": {
+        "action": "Click",
+        "enabled": false,
+        "recognition": "TemplateMatch",
+        "roi": [105, 59, 385, 643],
+        "template": ["英杰试炼/英杰试炼-点击源赖光_1.png"]
+    },
+    "英杰试炼-点击目标祝福": {
+        "action": "Click",
+        "expected": "万刃",
+        "next": ["英杰试炼-祝福-点击确定"],
+        "post_delay": 2000,
+        "recognition": "OCR",
+        "roi": [53, 348, 1154, 72]
+    },
+    "英杰试炼-点击藤原道长": {
+        "action": "Click",
+        "enabled": false,
+        "post_delay": 2000,
+        "recognition": "TemplateMatch",
+        "roi": [443, 16, 374, 697],
+        "template": ["英杰试炼/英杰试炼-点击藤原道长_1.png"]
+    },
+    "英杰试炼-确保从战斗中返回": {
+        "expected": "鬼兵演武|传承试炼",
+        "post_delay": 1000,
+        "recognition": "OCR",
+        "roi": [142, 8, 147, 55],
+        "timeout": 2000000
+    },
+    "英杰试炼-确保位于兵藏秘境": {
+        "expected": "兵藏秘境",
+        "next": ["英杰试炼-确保试炼卷数量大于0", "英杰试炼-识别是否刷完试炼卷"],
+        "on_error": ["导航-庭院"],
+        "recognition": "OCR",
+        "roi": [142, 8, 147, 55],
+        "timeout": 5000
+    },
+    "英杰试炼-确保位于式神录-装备御魂": {
+        "action": "Custom",
+        "custom_action": "SwitchSoul",
+        "custom_action_param": {
+            "group_name": "默认分组",
+            "team_name": "默认队伍"
+        },
+        "expected": "式神录",
+        "next": ["英杰试炼-确保返回兵藏秘境", "[JumpBack]英杰试炼-点击从式神录返回", "英杰试炼-确保返回梦墟秘境", "英杰试炼-确保返回鬼兵演武", "英杰试炼-确保返回传承试炼"],
+        "recognition": "OCR",
+        "roi": [86, 2, 119, 53]
+    },
+    "英杰试炼-确保位于梦墟秘境": {
+        "expected": "梦墟秘境",
+        "next": ["英杰试炼-确保试炼卷数量大于0", "英杰试炼-识别是否刷完试炼卷"],
+        "on_error": ["导航-庭院"],
+        "post_delay": 1000,
+        "recognition": "OCR",
+        "roi": [142, 8, 147, 55],
+        "timeout": 5000
+    },
+    "英杰试炼-确保位于英杰试炼": {
+        "expected": "英杰试炼",
+        "next": ["英杰试炼-确保位于选择英杰界面", "[JumpBack]英杰试炼-点击切换英杰"],
+        "post_delay": 2000,
+        "recognition": "OCR",
+        "replace": [["傑", "杰"]],
+        "roi": [151, 16, 135, 45]
+    },
+    "英杰试炼-确保位于选择英杰界面": {
+        "expected": "选择英杰",
+        "next": ["英杰试炼-选中源赖光", "[JumpBack]英杰试炼-点击源赖光", "英杰试炼-选中藤原道长", "[JumpBack]英杰试炼-点击藤原道长"],
+        "post_delay": 2000,
+        "recognition": "OCR",
+        "replace": [["傑", "杰"]],
+        "roi": [135, 0, 191, 84]
+    },
+    "英杰试炼-确保试炼卷数量大于0": {
+        "expected": "^(?:[1-9]|[1-9]\\d|1\\d\\d|200)/200$",
+        "next": ["英杰试炼-确保位于式神录-装备御魂", "[JumpBack]英杰试炼-点击式神录"],
+        "recognition": "OCR",
+        "roi": [709, 22, 131, 39]
+    },
+    "英杰试炼-确保返回传承试炼": {
+        "expected": "传承试炼",
+        "next": ["英杰试炼-识别御灵等级", "[JumpBack]英杰试炼-开启经验加成", "[JumpBack]英杰试炼-锁定阵容", "[JumpBack]英杰试炼-御灵-开始挑战"],
+        "post_delay": 1000,
+        "recognition": "OCR",
+        "roi": [142, 8, 147, 55],
+        "timeout": 2000000
+    },
+    "英杰试炼-确保返回兵藏秘境": {
+        "expected": "兵藏秘境",
+        "next": ["英杰试炼-刷完试炼卷", "[JumpBack]英杰试炼-开始挑战", "[JumpBack]英杰试炼-点击挑战", "[JumpBack]英杰试炼-点击准备", "[JumpBack]英杰试炼-选择祝福", "[JumpBack]英杰试炼-识别挑战失败", "[JumpBack]英杰试炼-战斗后点击屏幕继续"],
+        "rate_limit": 3000,
+        "recognition": "OCR",
+        "roi": [150, 12, 140, 52],
+        "timeout": 2000000
+    },
+    "英杰试炼-确保返回梦墟秘境": {
+        "expected": "梦墟秘境",
+        "next": ["英杰试炼-刷完试炼卷", "[JumpBack]英杰试炼-开始挑战", "[JumpBack]英杰试炼-点击挑战", "[JumpBack]英杰试炼-点击准备", "[JumpBack]英杰试炼-选择祝福", "[JumpBack]英杰试炼-识别挑战失败", "[JumpBack]英杰试炼-战斗后点击屏幕继续"],
+        "post_delay": 1000,
+        "recognition": "OCR",
+        "roi": [142, 8, 147, 55],
+        "timeout": 2000000
+    },
+    "英杰试炼-确保返回鬼兵演武": {
+        "expected": "鬼兵演武",
+        "next": ["英杰试炼-识别御灵等级", "[JumpBack]英杰试炼-开启经验加成", "[JumpBack]英杰试炼-锁定阵容", "[JumpBack]英杰试炼-御灵-开始挑战"],
+        "post_delay": 1000,
+        "recognition": "OCR",
+        "roi": [142, 8, 147, 55],
+        "timeout": 2000000
+    },
+    "英杰试炼-确保重置": {
+        "expected": "确认重置",
+        "inverse": true,
+        "pre_delay": 1000,
+        "recognition": "OCR",
+        "roi": [671, 405, 173, 57]
+    },
+    "英杰试炼-确定重置": {
+        "action": "Click",
+        "expected": "确认重置",
+        "next": ["英杰试炼-确保重置", "[JumpBack]英杰试炼-确定重置1"],
+        "pre_delay": 1000,
+        "recognition": "OCR",
+        "roi": [671, 405, 173, 57]
+    },
+    "英杰试炼-确定重置1": {
+        "action": "Click",
+        "expected": "确认重置",
+        "pre_delay": 1000,
+        "recognition": "OCR",
+        "roi": [671, 405, 173, 57]
+    },
+    "英杰试炼-祝福-点击确定": {
+        "action": "Click",
+        "expected": "确定",
+        "post_delay": 2000,
+        "recognition": "OCR",
+        "roi": [571, 625, 131, 53]
+    },
+    "英杰试炼-藤原道长-传承试炼": {
+        "next": ["英杰试炼-源赖光-确保位于传承试炼", "[JumpBack]英杰试炼-源赖光-点击传承试炼"],
+        "recognition": "DirectHit"
+    },
+    "英杰试炼-藤原道长-梦墟秘境": {
+        "next": ["英杰试炼-确保位于梦墟秘境", "[JumpBack]英杰试炼-点击梦墟秘境"],
+        "recognition": "DirectHit"
+    },
+    "英杰试炼-识别御灵等级": {
+        "expected": "60",
+        "focus": {
+            "Node.Recognition.Succeeded": "达到60级! 回到庭院"
+        },
+        "next": ["[JumpBack]英杰试炼-关闭经验加成", "导航-庭院"],
+        "recognition": "OCR",
+        "roi": [100, 464, 128, 57]
+    },
+    "英杰试炼-识别挑战失败": {
+        "expected": "再次挑战|提升式神|提上阴阳师",
+        "next": ["英杰试炼-返回秘境", "[JumpBack]英杰试炼-战斗后点击屏幕继续"],
+        "recognition": "OCR",
+        "roi": [256, 537, 766, 69]
+    },
+    "英杰试炼-识别是否刷完试炼卷": {
+        "expected": "0/50",
+        "next": ["导航-庭院"],
+        "recognition": "OCR",
+        "roi": [716, 3, 124, 73]
+    },
+    "英杰试炼-识别经验加成界面并关闭加成": {
+        "action": "Custom",
+        "custom_action": "BonusToggleAction",
+        "custom_action_param": {
+            "exp_100%": false,
+            "exp_50%": false
+        },
+        "expected": "战斗胜利获得的经验增加",
+        "next": ["英杰试炼-关闭经验加成界面", "[JumpBack]英杰试炼-关闭经验加成界面-点击旁边"],
+        "recognition": "OCR",
+        "roi": [423, 129, 355, 330]
+    },
+    "英杰试炼-识别经验加成界面并开启加成": {
+        "action": "Custom",
+        "custom_action": "BonusToggleAction",
+        "custom_action_param": {
+            "exp_100%": true,
+            "exp_50%": true
+        },
+        "expected": "战斗胜利获得的经验增加",
+        "next": ["英杰试炼-关闭经验加成界面", "[JumpBack]英杰试炼-关闭经验加成界面-点击旁边"],
+        "recognition": "OCR",
+        "roi": [423, 129, 355, 330]
+    },
+    "英杰试炼-返回秘境": {
+        "expected": "兵藏秘境|梦墟秘境",
+        "next": ["英杰试炼-确定重置", "[JumpBack]英杰试炼-重置进度"],
+        "rate_limit": 3000,
+        "recognition": "OCR",
+        "roi": [142, 11, 150, 49],
+        "timeout": 2000000
+    },
+    "英杰试炼-选中源赖光": {
+        "enabled": false,
+        "expected": "武道精进",
+        "next": ["英杰试炼-源赖光-兵藏秘境", "英杰试炼-源赖光-鬼兵演武"],
+        "post_delay": 1000,
+        "recognition": "OCR",
+        "roi": [1056, 606, 222, 114]
+    },
+    "英杰试炼-选中第一个祝福": {
+        "action": "Click",
+        "expected": "请选择奖励",
+        "next": ["英杰试炼-祝福-点击确定"],
+        "post_delay": 2000,
+        "recognition": "OCR",
+        "roi": [518, 36, 235, 69],
+        "target": [67, 424, 246, 162]
+    },
+    "英杰试炼-选中藤原道长": {
+        "enabled": false,
+        "expected": "音律精进",
+        "next": ["英杰试炼-藤原道长-梦墟秘境", "英杰试炼-藤原道长-传承试炼"],
+        "post_delay": 2000,
+        "recognition": "OCR",
+        "roi": [1108, 631, 165, 89]
+    },
+    "英杰试炼-选择祝福": {
+        "expected": "请选择奖励",
+        "next": ["英杰试炼-点击目标祝福"],
+        "on_error": ["英杰试炼-选中第一个祝福"],
+        "recognition": "OCR",
+        "roi": [522, 39, 247, 67],
+        "timeout": 5000
+    },
+    "英杰试炼-重置进度": {
+        "action": "Click",
+        "expected": "重置",
+        "recognition": "OCR",
+        "roi": [1153, 78, 59, 30]
+    },
+    "英杰试炼-锁定阵容": {
+        "action": "Click",
+        "max_hit": 1,
+        "post_delay": 1000,
+        "recognition": "TemplateMatch",
+        "roi": [775, 621, 110, 85],
+        "template": ["战斗/英杰试炼/英杰试炼-源赖光-锁定阵容_1.png"]
+    }
 }
