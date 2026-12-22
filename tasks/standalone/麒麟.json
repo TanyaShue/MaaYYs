@@ -6,11 +6,38 @@
             "entry": "麒麟-开始时间检查",
             "group": ["standalone"],
             "option": [
+                "麒麟是否切换阵容",
                 "麒麟阵容预设"
             ]
         }
     ],
     "option": {
+        "麒麟是否切换阵容": {
+            "type": "switch",
+            "label": "麒麟是否切换阵容(仅支持mumu模拟器)",
+            "description": "切换阵容",
+            "default_case": "Yes",
+            "cases": [
+                {
+                    "name": "Yes",
+                    "label": "是",
+                    "pipeline_override": {
+                        "麒麟-装备御魂": {
+                            "enable":true
+                        }
+                    }
+                },
+                {
+                    "name": "No",
+                    "label": "否",
+                    "pipeline_override": {
+                        "麒麟-装备御魂": {
+                            "enable":false
+                        }
+                    }
+                }
+            ]
+        },
         "麒麟阵容预设": {
             "type": "input",
             "label": "麒麟阵容预设",
