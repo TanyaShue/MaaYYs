@@ -12,6 +12,14 @@
         "recognition": "DirectHit",
         "timeout": 10000
     },
+    "麒麟-关闭未接式神弹窗": {
+        "action": "Click",
+        "expected": "继续挑战|当前未向寮友|借用协战式神",
+        "post_delay": 2000,
+        "recognition": "OCR",
+        "roi": [416, 249, 455, 154],
+        "target": [668, 411, 172, 56]
+    },
     "麒麟-开始时间检查": {
         "action": "Custom",
         "custom_action": "TimeCheck",
@@ -132,7 +140,7 @@
     "麒麟8": {
         "action": "Click",
         "expected": "挑战",
-        "next": ["麒麟-识别剩余生命值", "麒麟-识别是否返回狩猎战界面", "[JumpBack]麒麟14", "[JumpBack]麒麟-识别是否战斗结束", "[JumpBack]麒麟13", "[JumpBack]麒麟9", "[JumpBack]自动麒麟-识别是否位于战斗界面"],
+        "next": ["麒麟-识别剩余生命值", "麒麟-识别是否返回狩猎战界面", "[JumpBack]麒麟14", "[JumpBack]麒麟-识别是否战斗结束", "[JumpBack]麒麟13", "[JumpBack]麒麟9", "[JumpBack]自动麒麟-识别是否位于战斗界面", "[JumpBack]麒麟-关闭未接式神弹窗"],
         "post_delay": 5000,
         "rate_limit": 3000,
         "recognition": "OCR",
