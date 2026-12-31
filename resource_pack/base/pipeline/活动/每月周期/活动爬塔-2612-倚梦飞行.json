@@ -16,7 +16,7 @@
     "action": "Custom",
     "custom_action": "RandomTouch",
     "enabled": false,
-    "expected": "*",
+    "expected": "\\d+",
     "focus": {
       "Node.Recognition.Succeeded": "体力票识别异常!!!,任务结束，可以向开发者反馈"
     },
