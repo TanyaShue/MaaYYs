@@ -567,6 +567,7 @@
         },
         "expected": "结界突破",
         "next": ["结束突破", "[JumpBack]自动结界-装备御魂", "[JumpBack]自动结界-锁定阵容", "开始自动结界"],
+        "on_error": ["[JumpBack]悬赏封印_协助战斗1", "[JumpBack]导航-结界突破"],
         "recognition": "OCR",
         "roi": [518, 52, 227, 79]
     },
