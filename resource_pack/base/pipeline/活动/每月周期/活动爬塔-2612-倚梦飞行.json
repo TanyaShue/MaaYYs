@@ -15,7 +15,6 @@
   "活动爬塔-2612-倚梦飞行-票数量异常": {
     "action": "Custom",
     "custom_action": "RandomTouch",
-    "enabled": false,
     "expected": "^\\d+$",
     "focus": {
       "Node.Recognition.Succeeded": "体力票识别异常!!!,任务结束，可以向开发者反馈"
